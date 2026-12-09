@@ -428,8 +428,11 @@ SELECT parse_url(CAST('inva lid://spark.apache.org/path?query=1' AS string), CAS
 ----
 NULL
 
-query error DataFusion error: Execution error: The url is invalid: inva lid://spark\.apache\.org/path\?query=1\. Use `try_parse_url` to tolerate invalid URL and return NULL instead\. SQLSTATE: 22P02
+query error
 SELECT parse_url(CAST('inva lid://spark.apache.org/path?query=1' AS string), CAST('QUERY' AS string), CAST('query' AS string));
+----
+DataFusion error: Execution error: The url is invalid: inva lid://spark.apache.org/path?query=1. Use `try_parse_url` to tolerate invalid URL and return NULL instead. SQLSTATE: 22P02
+
 
 # try_parse_url still returns NULL when ANSI mode is on
 query T
